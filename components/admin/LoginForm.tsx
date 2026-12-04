@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { Eye, EyeOff, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { loginOwnerAction, verifyOwnerTotpAction } from "@/actions/auth";
 
@@ -16,7 +15,6 @@ export function LoginForm({
   initialError = null,
   redirectTo = "/studio-manage",
 }: LoginFormProps) {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   const [email, setEmail] = useState("");
@@ -47,8 +45,7 @@ export function LoginForm({
         return;
       }
 
-      router.push(safeRedirect);
-      router.refresh();
+      window.location.assign(safeRedirect);
     });
   };
 
@@ -68,8 +65,7 @@ export function LoginForm({
         return;
       }
 
-      router.push(safeRedirect);
-      router.refresh();
+      window.location.assign(safeRedirect);
     });
   };
 

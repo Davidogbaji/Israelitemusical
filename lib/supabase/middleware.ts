@@ -15,6 +15,10 @@ export async function updateSession(request: NextRequest) {
     return response;
   }
 
+  const isHttps =
+    request.nextUrl.protocol === "https:" ||
+    request.headers.get("x-forwarded-proto") === "https";
+
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll() {
@@ -29,7 +33,7 @@ export async function updateSession(request: NextRequest) {
             ...options,
             httpOnly: true,
             sameSite: "lax",
-            secure: process.env.NODE_ENV === "production",
+            secure: isHttps,
           })
         );
       },

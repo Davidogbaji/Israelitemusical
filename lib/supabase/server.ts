@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 
 export async function createServerSupabaseClient() {
@@ -9,7 +9,13 @@ export async function createServerSupabaseClient() {
     return null;
   }
 
-  const cookieStore = await cookies();
+  const [cookieStore, headerList] = await Promise.all([cookies(), headers()]);
+  const forwardedProto = headerList.get("x-forwarded-proto");
+  const isHttps =
+    forwardedProto === "https" ||
+    (process.env.NODE_ENV === "production" &&
+      (process.env.NEXT_PUBLIC_SITE_URL || "").startsWith("https://") &&
+      forwardedProto !== "http");
 
   return createServerClient(url, anonKey, {
     cookies: {
@@ -23,7 +29,7 @@ export async function createServerSupabaseClient() {
               ...options,
               httpOnly: true,
               sameSite: "lax",
-              secure: process.env.NODE_ENV === "production",
+              secure: isHttps,
             });
           });
         } catch {

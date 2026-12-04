@@ -88,7 +88,8 @@ export async function loginOwnerAction(
     await supabase.auth.signOut();
     return {
       success: false,
-      error: "Access denied. This account is not authorized as store owner.",
+      error:
+        "Credentials verified, but this user UID does not match the server's STORE_OWNER_USER_ID environment variable. Update STORE_OWNER_USER_ID in Vercel / .env.local and redeploy.",
     };
   }
 
@@ -99,7 +100,8 @@ export async function loginOwnerAction(
     await supabase.auth.signOut();
     return {
       success: false,
-      error: "Access denied. Owner privileges are not assigned to this account.",
+      error:
+        "Credentials verified, but this user UID is not registered in the public.store_owners table.",
     };
   }
 
