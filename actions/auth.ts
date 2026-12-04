@@ -59,9 +59,22 @@ export async function loginOwnerAction(
   });
 
   if (error || !data.user) {
+    console.error("loginOwnerAction signInWithPassword failed:", {
+      status: error?.status,
+      code: error?.code,
+      message: error?.message,
+    });
+
+    const isNetworkError =
+      error?.name === "AuthRetryableFetchError" ||
+      error?.status === 0 ||
+      (error?.message || "").toLowerCase().includes("fetch");
+
     return {
       success: false,
-      error: "Invalid email or password.",
+      error: isNetworkError
+        ? "Unable to reach the authentication server right now. Please check your connection and try again."
+        : "Invalid email or password. Confirm you are using your owner email and exact password.",
     };
   }
 

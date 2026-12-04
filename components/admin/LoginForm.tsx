@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, Lock, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { loginOwnerAction, verifyOwnerTotpAction } from "@/actions/auth";
 
 interface LoginFormProps {
@@ -21,6 +21,7 @@ export function LoginForm({
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [totpCode, setTotpCode] = useState("");
   const [factorId, setFactorId] = useState<string | null>(initialMfaFactorId);
   const [error, setError] = useState<string | null>(initialError);
@@ -129,16 +130,30 @@ export function LoginForm({
             >
               Password
             </label>
-            <input
-              id="owner-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••••••"
-              className="mt-1.5 w-full rounded-sm border border-[#D8D2C8] bg-[#FAF8F5] px-3.5 py-2.5 text-sm text-[#161513] focus:border-[#997447] focus:bg-white focus:outline-none"
-            />
+            <div className="relative mt-1.5">
+              <input
+                id="owner-password"
+                type={showPassword ? "text" : "password"}
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="w-full rounded-sm border border-[#D8D2C8] bg-[#FAF8F5] py-2.5 pl-3.5 pr-10 text-sm text-[#161513] focus:border-[#997447] focus:bg-white focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#66625C] hover:text-[#161513]"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </div>
           </div>
 
           <button

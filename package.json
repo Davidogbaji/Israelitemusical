@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "seed:sample": "tsx scripts/seed-sample-products.ts"
+    "seed:sample": "tsx scripts/seed-sample-products.ts",
+    "reset:owner-password": "tsx scripts/reset-owner-password.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
